@@ -118,7 +118,18 @@ body[data-treatment=soon] .tp-on{display:none}
 body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{display:none}
 #peek.away{opacity:0!important;pointer-events:none!important}
 @media (max-width:720px){.hdr-join{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}h2.t{font-size:28px}.wrap{padding:56px 16px}.tiles{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.rc-top img{transition:none}}
+#peek{visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+#peek.on{visibility:visible;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+#peek.away{visibility:hidden!important}
+#peek .b{padding-right:44px!important}
+#peek button{top:0!important;right:0!important;min-width:44px;min-height:44px}
+#replay{min-height:44px}
+.fc-dots{gap:22px!important}
+.fc-dots button{position:relative}
+.fc-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+html:not(.js) .fslide{opacity:1;visibility:visible;grid-area:auto}
+.hdr-nav a{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rc-top img,.faces img,.fc-dots button{transition:none!important}}
 </style>
 </head>
 <!-- Treatment Plan state: data-treatment="soon" hides its download button. Remove the attribute on launch day. -->
@@ -153,7 +164,7 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 </div>
 <div id="hero-chat" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(21,23,28,0.06)">
 <div class="chat-h"><strong>How a new app starts</strong><span>Before any code, the crew questions the idea.</span></div>
-<div class="msg" style="align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 13px; color: #5A5F6B">The maker</span><span style="background: #15171C; color: #FFFFFF; padding: 12px 14px; border-radius: 14px 14px 4px 14px; font-size: 15px">Could you make an app for my medicines?</span></div>
+<div class="msg" style="align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 13px; color: #5A5F6B">The maker</span><span style="background: #15171C; color: #FFFFFF; padding: 12px 14px; border-radius: 14px 14px 4px 14px; font-size: 15px">Could you make an app for medicine reminders?</span></div>
 <div class="msg" style="display: flex; align-items: flex-start; gap: 10px">
 <img src="assets/roles/blake.png" alt="" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
@@ -231,37 +242,37 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 <section id="crew" class="wrap" style="display: flex; flex-direction: column; gap: 28px">
 <div style="display: flex; flex-direction: column; gap: 8px"><span class="pill" style="background:#FFF1E6;color:#A3360A">The crew</span><h2 class="t">Seven roles behind every app</h2><p class="lead">Every release goes past the same seven roles. They ask the awkward questions before anyone writes code. Tap a card to hear from them.</p></div>
 <div class="crew">
-<div class="role-card" tabindex="0" data-role="blake">
+<div class="role-card" role="button" tabindex="0" data-role="blake">
 <div class="rc-top"><img src="assets/roles/blake.png" alt="" width="56" height="56"><div><strong>Blake</strong><span>Business Analyst</span></div></div>
 <p>Asks what happens when real life does not follow the plan. Late flights, missed doses, midnight.</p>
 <p class="quip">“But what happens when…?”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="uma">
+<div class="role-card" role="button" tabindex="0" data-role="uma">
 <div class="rc-top"><img src="assets/roles/uma.png" alt="" width="56" height="56"><div><strong>Uma</strong><span>UI/UX Designer</span></div></div>
 <p>Draws every screen before any code. Big buttons, one tap where possible, made for one hand.</p>
 <p class="quip">“Let me draw it first.”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="parker">
+<div class="role-card" role="button" tabindex="0" data-role="parker">
 <div class="rc-top"><img src="assets/roles/parker.png" alt="" width="56" height="56"><div><strong>Parker</strong><span>Product Owner</span></div></div>
 <p>Keeps each version small and decides what can wait. Ideas go on the list, not into a rush.</p>
 <p class="quip">“Ship small. Then improve.”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="archie">
+<div class="role-card" role="button" tabindex="0" data-role="archie">
 <div class="rc-top"><img src="assets/roles/archie.png" alt="" width="56" height="56"><div><strong>Archie</strong><span>Solution Architect</span></div></div>
 <p>Checks where every bit of data lives. Reviews each release for security and privacy.</p>
 <p class="quip">“Where does the data live?”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="dexter">
+<div class="role-card" role="button" tabindex="0" data-role="dexter">
 <div class="rc-top"><img src="assets/roles/dexter.png" alt="" width="56" height="56"><div><strong>Dexter</strong><span>Developer</span></div></div>
 <p>Builds only what was agreed. Good ideas found on the way come back as a question first.</p>
 <p class="quip">“Approved? Then I’m on it.”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="quinn">
+<div class="role-card" role="button" tabindex="0" data-role="quinn">
 <div class="rc-top"><img src="assets/roles/quinn.png" alt="" width="56" height="56"><div><strong>Quinn</strong><span>QA Engineer</span></div></div>
 <p>Tries to break every release on a small phone, offline and at the worst possible moment.</p>
 <p class="quip">“I tried to break it. Twice.”</p>
 </div>
-<div class="role-card" tabindex="0" data-role="owen">
+<div class="role-card" role="button" tabindex="0" data-role="owen">
 <div class="rc-top"><img src="assets/roles/owen.png" alt="" width="56" height="56"><div><strong>Owen</strong><span>DevOps Engineer</span></div></div>
 <p>Signs every build the same way so an update installs over the old version and keeps your data.</p>
 <p class="quip">“There’s always a way back.”</p>
@@ -286,7 +297,7 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 <div style="display: flex; flex-direction: column; gap: 8px"><h2 class="t">Your data stays with you</h2><p class="lead">The same rules for every app on this site.</p></div>
 <div class="promise">
 <div><span class="ico" aria-hidden="true">📱</span><strong>On your phone</strong><span>Trips and medicines are saved on the phone. There is no cloud copy unless you make one yourself.</span></div>
-<div><span class="ico" aria-hidden="true">🙅</span><strong>No account</strong><span>No sign-up, no email, no password.</span></div>
+<div><span class="ico" aria-hidden="true">🙅</span><strong>No account</strong><span>No account, no email, no password.</span></div>
 <div><span class="ico" aria-hidden="true">🔕</span><strong>No ads or tracking</strong><span>No analytics in the apps or on this site. No cookies.</span></div>
 <div><span class="ico" aria-hidden="true">🔏</span><strong>Signed updates</strong><span>Every version is signed with the same key, so it installs over the old one and keeps your data.</span></div>
 </div>
@@ -296,9 +307,9 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 <h2 class="t">Questions</h2>
 <details><summary>Are the apps really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases.</p></details>
 <details><summary>Why aren’t they on Google Play?</summary><p>For now you install them from a file on each app’s download page. Android asks you to confirm once. The page shows every step and the app tells you when a new version is ready.</p></details>
-<details><summary>Do you collect any of my data?</summary><p>No. There is no account and no tracking. Your trips and your medicines stay on your phone. Travel plans only goes online for things like weather and departures, never to send your trips anywhere.</p></details>
+<details><summary>Do you collect any of my data?</summary><p>No. There is no account and no tracking. Your trips and your medicines stay on your phone. Travel plans only goes online for the weather, live departures and the check for a new version. It never sends your trips anywhere.</p></details>
 <details><summary>Is there an iPhone version?</summary><p>Not for now. Both apps are for Android.</p></details>
-<details><summary>Who is SoloCrew?</summary><p>One person who builds apps with a crew of seven AI roles. The roles ask questions, draw screens, review the code and test it. A human makes every decision and uses these apps every day.</p></details>
+<details><summary>Who is SoloCrew?</summary><p>One person who builds apps with a crew of seven AI roles. The roles ask questions, draw screens, review the code and test it. A human makes every decision and tests every release.</p></details>
 <details><summary>How do I suggest something or report a bug?</summary><p>Each app has a feedback link inside it. Every message is read.</p></details>
 </section>
 
@@ -309,9 +320,9 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 </div>
 </footer>
 </div>
-<div id="peek" role="status" aria-live="polite"><img alt="" src="assets/roles/blake.png" width="48" height="48"><div class="b"><strong></strong><span></span><button type="button" aria-label="Close">×</button></div></div>
+<div id="peek"><img alt="" src="assets/roles/blake.png" width="48" height="48"><div class="b"><strong></strong><span></span><button type="button" aria-label="Close">×</button></div></div>
 <script>
-(function(){document.querySelectorAll('.fc').forEach(function(w){var st=w.querySelector('.fc-stage'),sl=[].slice.call(w.querySelectorAll('.fslide')),dots=[].slice.call(w.querySelectorAll('.fc-dots button')),cnt=w.querySelector('.fc-count'),i=0,n=sl.length;
+(function(){[].forEach.call(document.querySelectorAll('.fc'),function(w){var st=w.querySelector('.fc-stage'),sl=[].slice.call(w.querySelectorAll('.fslide')),dots=[].slice.call(w.querySelectorAll('.fc-dots button')),cnt=w.querySelector('.fc-count'),i=0,n=sl.length;
 function go(k){i=(k+n)%n;sl.forEach(function(s,j){var on=j===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});cnt.textContent=(i+1)+' / '+n}
 w.querySelector('.prev').addEventListener('click',function(){go(i-1)});w.querySelector('.next').addEventListener('click',function(){go(i+1)});
 dots.forEach(function(d,j){d.addEventListener('click',function(){go(j)})});
@@ -342,12 +353,12 @@ function play(){
 replay.addEventListener('click',play);
 if('IntersectionObserver' in window){var away=true;new IntersectionObserver(function(e){if(e[0].isIntersecting){if(away){away=false;play();}}else{away=true;}},{threshold:0}).observe(chat);} else play();
 var peek=document.getElementById('peek'), pImg=peek.querySelector('img'), pWho=peek.querySelector('strong'), pTxt=peek.querySelector('span'), current=null, showT, hideT;
-function show(key,role,who,text,timed){clearTimeout(showT);clearTimeout(hideT);if(current===key&&peek.classList.contains('on'))return;var swap=peek.classList.contains('on');if(swap)hide();current=key;
+function show(key,role,who,text,timed){if(current===key&&peek.classList.contains('on')){if(timed){clearTimeout(hideT);hideT=setTimeout(function(){hide();current=null},4000);}return;}clearTimeout(showT);clearTimeout(hideT);var swap=peek.classList.contains('on');if(swap)hide();current=key;
  showT=setTimeout(function(){pImg.src='assets/roles/'+role+'.png';pWho.textContent=who;pTxt.textContent=text;peek.classList.add('on');if(timed)hideT=setTimeout(function(){hide();current=null},4000);},swap?300:0);}
 function hide(){peek.classList.remove('on')}
 var closed={};
 peek.querySelector('button').addEventListener('click',function(){if(current)closed[current]=true;hide();});
-var spots=[["travel", "quinn", "Quinn · QA", "I went through a whole trip hour by hour. Even the delayed landing."], ["treatment", "archie", "Archie · Architect", "No internet permission. I checked. Four times."], ["crew", "parker", "Parker · Product Owner", "Small first. Then better. That is the whole plan."], ["privacy", "owen", "Owen · DevOps", "Every update is signed the same way. Your data stays put."], ["faq", "blake", "Blake · Business Analyst", "I asked the awkward questions already. Answers below."]];
+var spots=[["travel", "quinn", "Quinn · QA", "I went through a whole trip hour by hour. Even the delayed landing."], ["treatment", "archie", "Archie · Architect", "No internet permission at all. I check it on every release."], ["crew", "parker", "Parker · Product Owner", "Small first. Then better. That is the whole plan."], ["privacy", "owen", "Owen · DevOps", "Every update is signed the same way. Your data stays put."], ["faq", "blake", "Blake · Business Analyst", "I asked the awkward questions already. Answers below."]];
 if('IntersectionObserver' in window){
  var o=new IntersectionObserver(function(es){es.forEach(function(e){var sp=null;spots.forEach(function(x){if(x[0]===e.target.id)sp=x;});
   if(e.isIntersecting){if(!closed[sp[0]])show(sp[0],sp[1],sp[2],sp[3]);}else{closed[sp[0]]=false;if(current===sp[0]){clearTimeout(showT);hide();current=null;}}});},{rootMargin:'-45% 0px -45% 0px',threshold:0});
