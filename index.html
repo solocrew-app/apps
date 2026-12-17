@@ -124,12 +124,13 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 #peek .b{padding-right:44px!important}
 #peek button{top:0!important;right:0!important;min-width:44px;min-height:44px}
 #replay{min-height:44px}
-.fc-dots{gap:22px!important}
+.fc-dots{gap:34px!important}
 .fc-dots button{position:relative}
 .fc-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
 html:not(.js) .fslide{opacity:1;visibility:visible;grid-area:auto}
+html:not(.js) .fc-nav,html:not(.js) .fc-dots{display:none!important}
 .hdr-nav a{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rc-top img,.faces img,.fc-dots button{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rc-top img,.faces img,.fc-dots button,#peek,#peek.on{transition:none!important}}
 </style>
 </head>
 <!-- Treatment Plan state: data-treatment="soon" hides its download button. Remove the attribute on launch day. -->
