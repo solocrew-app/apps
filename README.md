@@ -9,7 +9,7 @@ Plain HTML and CSS, no build step and no tracking. Screens show invented sample 
 
 The download pages and APK files live in each app's own repository. This site only links to them.
 
-While Treatment Plan is not public, `<body data-treatment="soon">` shows "Coming soon" instead of its download button. Remove the attribute on launch day.
+If Treatment Plan is ever unavailable, add `data-treatment="soon"` to `<body>`: it shows "Coming soon" instead of its download button.
 
 The site has `noindex` on purpose: it is shared by link only for now.
 
