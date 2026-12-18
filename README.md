@@ -1,5 +1,7 @@
 # SoloCrew apps
 
+Live at https://solocrew-app.github.io/apps/
+
 Public site for the free SoloCrew apps: Travel plans and Treatment Plan.
 Plain HTML and CSS, no build step and no tracking. Screens show invented sample data only.
 
