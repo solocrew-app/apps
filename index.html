@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SoloCrew: free apps for everyday life</title>
+<meta name="description" content="Free Android apps for trips and medicines. No ads, no accounts. Your data stays on your phone.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>body{margin:0} html{scroll-behavior:smooth} a:focus-visible{outline:3px solid #2E4FD8;outline-offset:2px}
+.hl{background:linear-gradient(transparent 62%,#FFE08A 62%,#FFE08A 92%,transparent 92%) no-repeat;background-size:100% 100%;padding:0 2px}
+.js .hl{background-size:0% 100%;animation:hl 0.9s 0.4s ease-out forwards}
+@keyframes hl{to{background-size:100% 100%}}
+.js #hero-chat .msg:not(.on){display:none!important}
+.js #hero-chat .msg.on{display:flex;animation:pop .35s ease}
+.js #hero-chat span.msg.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{display:none;align-self:flex-start;gap:4px;padding:10px 12px;background:#F6F5F1;border-radius:4px 14px 14px 14px;margin-left:46px}
+.typing.on{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9A9DA6;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#replay{display:none;align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:13px;color:#22399E;cursor:pointer;text-decoration:underline}
+.role-card{transition:transform .2s ease,box-shadow .2s ease}
+.role-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(21,23,28,.08)}
+.quip{margin:auto 0 0;padding-top:4px;font-size:14px;color:#22399E;font-style:italic}
+#peek{font-family:Inter,system-ui,sans-serif;color:#15171C;position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(340px,calc(100vw - 32px));display:flex;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+#peek.on{opacity:1;transform:none;pointer-events:auto}
+#peek img{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 4px 12px rgba(21,23,28,.18)}
+#peek .b{background:#FFFFFF;border:1px solid #E3E2DC;border-radius:14px 14px 4px 14px;padding:10px 32px 10px 12px;box-shadow:0 10px 28px rgba(21,23,28,.12);font-size:14px;line-height:1.45;position:relative}
+#peek strong{display:block;font-size:12px;color:#5A5F6B;font-weight:600}
+#peek button{position:absolute;top:4px;right:6px;background:none;border:0;font-size:18px;line-height:1;color:#5A5F6B;cursor:pointer;padding:4px}
+@media (prefers-reduced-motion: reduce){.js .hl{animation:none;background-size:100% 100%}.js #hero-chat .msg.on{animation:none}.typing i{animation:none}.role-card,#peek{transition:none}}
+
+.site-header{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.94)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+section[id],main{scroll-margin-top:32px}
+@media (max-width:720px){.hdr-inner{display:grid!important;grid-template-columns:1fr auto;padding:10px 16px!important;gap:6px 12px!important}.hdr-nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow-x:auto;gap:0 18px!important;scrollbar-width:none;margin:0 -16px;padding:0 16px}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{white-space:nowrap;padding:8px 0!important}.hdr-join{padding:9px 14px!important;font-size:14px!important;grid-column:2;grid-row:1}section[id],main{scroll-margin-top:56px}}
+
+@media (max-width:720px){.hdr-inner{display:grid!important;grid-template-columns:1fr auto;padding:10px 16px!important;gap:6px 12px!important}.hdr-nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow-x:auto;gap:0 18px!important;scrollbar-width:none;margin:0 -16px;padding:0 16px}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{white-space:nowrap;padding:8px 0!important}.hdr-join{padding:9px 14px!important;font-size:14px!important;grid-column:2;grid-row:1}section[id],main{scroll-margin-top:56px}}
+
+.fc{--g:max(24px,calc((100% - 1160px)/2 + 24px));padding:0 var(--g) 64px}
+.fc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px}
+.fc-head h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.fc-nav{display:flex;gap:8px;align-items:center}
+.fc-nav button{width:44px;height:44px;border-radius:999px;border:1px solid #CFCDC4;background:#fff;color:#1B1D22;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.fc-nav button:hover{border-color:#22399E;color:#22399E}
+.fc-count{font-size:13px;color:#6B6F7A;min-width:44px;text-align:center}
+.fc-stage{display:grid;border:1px solid #E3E2DC;border-radius:22px;background:#fff;overflow:hidden;touch-action:pan-y;box-shadow:0 10px 30px rgba(21,23,28,.06)}
+#treatment .fc-stage,#home .fc-stage{background:#F6F5F1}
+.fc-stage:focus-visible{outline:2px solid #22399E;outline-offset:3px}
+.fslide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.fslide.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.fslide .pic{background:#E9ECF5;height:100%;min-height:460px;display:flex;justify-content:center;align-items:center;padding:32px;box-sizing:border-box}
+.fslide .pic img{width:100%;max-width:280px;max-height:520px;object-fit:contain;object-position:top;border-radius:18px;box-shadow:0 14px 34px rgba(21,23,28,.16);transform:translateY(10px);transition:transform .7s ease}
+.fslide.on .pic img{transform:none}
+.fslide .pic.wide img{max-width:460px}
+.fslide .tx{padding:40px 44px;display:flex;flex-direction:column;gap:12px}
+.fslide .k{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#22399E}
+.fslide h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.15}
+.fslide p{margin:0;color:#3F4450;font-size:18px;line-height:1.55;max-width:440px}
+.fc-dots{display:flex;gap:8px;justify-content:center;padding-top:16px}
+.fc-dots button{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:#CFCDC4;cursor:pointer;transition:width .3s,background .3s}
+.fc-dots button[aria-current="true"]{width:28px;background:#22399E}
+@media (max-width:760px){.fslide{grid-template-columns:1fr;align-items:start}.fslide .pic{min-height:0;height:380px;padding:22px 22px 0;align-items:flex-start;overflow:hidden}.fslide .pic.wide{height:auto;padding:22px}.fslide .pic img{max-height:none}.fslide .tx{padding:22px 22px 26px}.fslide h4{font-size:24px}.fslide p{font-size:16px}.fc-count{display:none}}
+@media (prefers-reduced-motion:reduce){.fslide,.fslide.on,.fslide .pic img{transition:none}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:72px 24px}
+h2.t{margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;line-height:1.15}
+.lead{margin:0;color:#3F4450;font-size:17px;max-width:640px}
+.pill{align-self:flex-start;background:#E6EBFC;color:#22399E;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.btn{display:inline-block;background:#2E4FD8;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:10px;min-height:20px}
+.btn.ghost{background:#fff;color:#15171C;border:1px solid #CFCDC5;padding:13px 21px}
+.btn.off{background:#E3E2DC;color:#5A5F6B;cursor:default}
+.get{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.small{font-size:14px;color:#5A5F6B;max-width:440px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start;color:#15171C;text-decoration:none}
+.tile img{flex:none;width:44px;height:44px;border-radius:11px}
+.tile span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile em{font-style:normal;font-size:13px;color:#5A5F6B}
+.soon{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FFF1E6;color:#A3360A;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.role-card{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;cursor:default}
+.role-card:focus-visible{outline:3px solid #2E4FD8;outline-offset:2px}
+.rc-top{display:flex;align-items:center;gap:12px}
+.rc-top img{flex:none;width:56px;height:56px;border-radius:50%;transition:transform .3s ease}
+.role-card:hover .rc-top img,.role-card:focus .rc-top img{transform:rotate(-8deg) scale(1.08)}
+.rc-top div{display:flex;flex-direction:column}
+.rc-top strong{font-size:17px}.rc-top span{font-size:14px;color:#5A5F6B}
+.role-card p{margin:0;color:#3F4450;font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.promise div{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.promise strong{font-size:17px}.promise span{color:#3F4450;font-size:15px}
+.promise .ico{font-size:24px}
+details{background:#fff;border:1px solid #E3E2DC;border-radius:14px;padding:0 18px}
+details summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:24px;list-style-position:outside}
+details p{margin:0 0 16px;color:#3F4450}
+.chat-h{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid #E3E2DC}
+.chat-h strong{font-family:'Space Grotesk',sans-serif;font-size:17px}.chat-h span{font-size:14px;color:#5A5F6B}
+.strip{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E3E2DC;border-radius:14px;padding:12px 14px;color:#3F4450;text-decoration:none;font-size:15px;max-width:560px}
+.strip strong{color:#15171C}
+.faces{display:flex;flex:none}.faces img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;transition:transform .25s ease}.faces img:first-child{margin-left:0}
+.strip:hover .faces img{transform:translateY(-3px)}
+@media (max-width:520px){.strip{flex-direction:column;align-items:flex-start}}
+.notes{background:#FFF7F0;border:1px solid #F3C9A8;border-radius:16px;padding:16px 18px}
+.notes-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#A3360A}
+.notes-sub{margin:2px 0 10px;font-size:14px;color:#5A5F6B}
+.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.notes li{display:flex;gap:10px;align-items:flex-start}
+.notes li img{flex:none;width:40px;height:40px;border-radius:50%}
+.notes .who{font-size:13px;color:#5A5F6B}.notes .who strong{color:#15171C}
+.notes li p{margin:2px 0 0;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:15px;color:#2A2D35}
+body[data-treatment=soon] .tp-on{display:none}
+body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{display:none}
+#peek.away{opacity:0!important;pointer-events:none!important}
+@media (max-width:720px){.hdr-join{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}h2.t{font-size:28px}.wrap{padding:56px 16px}.tiles{grid-template-columns:1fr}}
+#peek{visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+#peek.on{visibility:visible;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+#peek.away{visibility:hidden!important}
+#peek .b{padding-right:44px!important}
+#peek button{top:0!important;right:0!important;min-width:44px;min-height:44px}
+#replay{min-height:44px}
+.fc-dots{gap:34px!important}
+.fc-dots button{position:relative}
+.fc-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+html:not(.js) .fslide{opacity:1;visibility:visible;grid-area:auto}
+html:not(.js) .fc-nav,html:not(.js) .fc-dots{display:none!important}
+.hdr-nav a{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rc-top img,.faces img,.fc-dots button,#peek,#peek.on{transition:none!important}}
+</style>
+</head>
+<!-- Treatment Plan state: add data-treatment="soon" to body to hide its download button and show "Coming soon". -->
+<body>
+<div style="width: 100%; background: #F6F5F1; color: #15171C; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+
+<header class="site-header" style="border-bottom: 1px solid #E3E2DC; background: #F6F5F1">
+<div class="hdr-inner" style="max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171C">
+<img src="assets/logo-tile.svg" alt="" width="36" height="36" style="display: block; width: 36px; height: 36px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">SoloCrew</span>
+</a>
+<nav class="hdr-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px">
+<a href="#travel" style="color: #3F4450; text-decoration: none; padding: 10px 0">Travel plans</a>
+<a href="#treatment" style="color: #3F4450; text-decoration: none; padding: 10px 0">Treatment Plan</a>
+<a href="#crew" style="color: #3F4450; text-decoration: none; padding: 10px 0">The crew</a>
+<a href="#privacy" style="color: #3F4450; text-decoration: none; padding: 10px 0">Privacy</a>
+<a href="#faq" style="color: #3F4450; text-decoration: none; padding: 10px 0">FAQ</a>
+</nav>
+<a class="hdr-join" href="#apps" style="background: #2E4FD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">Get the apps</a>
+</div>
+</header>
+
+<section id="top" style="max-width: 1160px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span class="pill">Free · No ads · No account</span>
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #2E4FD8">Made by one person and a crew of seven</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.05; letter-spacing: -0.02em">Small apps for <span class="hl">everyday life</span>.</h1>
+<p style="margin: 0; font-size: 19px; color: #3F4450; max-width: 560px">Plan a family trip or keep track of your medicines. The apps are free, work offline and keep your data on your phone.</p>
+<a class="strip" href="#crew"><span class="faces"><img src="assets/roles/blake.png" alt="" width="34" height="34"><img src="assets/roles/uma.png" alt="" width="34" height="34"><img src="assets/roles/parker.png" alt="" width="34" height="34"><img src="assets/roles/archie.png" alt="" width="34" height="34"><img src="assets/roles/dexter.png" alt="" width="34" height="34"><img src="assets/roles/quinn.png" alt="" width="34" height="34"><img src="assets/roles/owen.png" alt="" width="34" height="34"></span><span><strong>Who is the crew?</strong> One maker and seven AI roles: an analyst, a designer, a tester and more. They argue about every app before it gets built.</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="#apps">See the apps</a><a class="btn ghost" href="#crew">Meet the crew</a></div>
+</div>
+<div id="hero-chat" style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 12px 32px rgba(21,23,28,0.06)">
+<div class="chat-h"><strong>How a new app starts</strong><span>Before any code, the crew questions the idea.</span></div>
+<div class="msg" style="align-self: flex-end; max-width: 85%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-size: 13px; color: #5A5F6B">The maker</span><span style="background: #15171C; color: #FFFFFF; padding: 12px 14px; border-radius: 14px 14px 4px 14px; font-size: 15px">Could you make an app for medicine reminders?</span></div>
+<div class="msg" style="display: flex; align-items: flex-start; gap: 10px">
+<img src="assets/roles/blake.png" alt="" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #5A5F6B"><strong style="color: #15171C">Blake</strong> · Business Analyst</span>
+<span style="font-size: 15px; background: #F6F5F1; padding: 10px 12px; border-radius: 4px 14px 14px 14px">Sure. What if you take one an hour late?</span>
+</div></div>
+<div class="msg" style="display: flex; align-items: flex-start; gap: 10px">
+<img src="assets/roles/uma.png" alt="" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #5A5F6B"><strong style="color: #15171C">Uma</strong> · UI/UX</span>
+<span style="font-size: 15px; background: #F6F5F1; padding: 10px 12px; border-radius: 4px 14px 14px 14px">One big button to mark a dose. Even half asleep.</span>
+</div></div>
+<div class="msg" style="display: flex; align-items: flex-start; gap: 10px">
+<img src="assets/roles/archie.png" alt="" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #5A5F6B"><strong style="color: #15171C">Archie</strong> · Architect</span>
+<span style="font-size: 15px; background: #F6F5F1; padding: 10px 12px; border-radius: 4px 14px 14px 14px">And nothing leaves the phone. Not even once.</span>
+</div></div>
+<div class="msg" style="display: flex; align-items: flex-start; gap: 10px">
+<img src="assets/roles/quinn.png" alt="" width="36" height="36" style="flex: none; width: 36px; height: 36px; border-radius: 50%">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+<span style="font-size: 13px; color: #5A5F6B"><strong style="color: #15171C">Quinn</strong> · QA</span>
+<span style="font-size: 15px; background: #F6F5F1; padding: 10px 12px; border-radius: 4px 14px 14px 14px">I’ll test it at midnight. And on a plane.</span>
+</div></div>
+<div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+<span class="msg" style="font-size: 13px; color: #5A5F6B">Four questions. Zero lines of code so far.</span>
+<button id="replay" type="button">Play it again</button>
+</div>
+</section>
+
+<section id="apps" style="max-width: 1160px; margin: 0 auto; padding: 0 24px 64px">
+<nav class="tiles" aria-label="Apps">
+<a class="tile" href="#travel"><img src="assets/app/icon-travel.svg" alt="" width="44" height="44"><span><strong>Travel plans</strong><em>Android · trips, checklists, what comes next</em></span></a>
+<a class="tile" href="#treatment"><img src="assets/app/icon-treatment.svg" alt="" width="44" height="44"><span><strong>Treatment Plan <span class="soon">Soon</span></strong><em>Android · medicine reminders, fully offline</em></span></a>
+</nav>
+</section>
+
+<section id="travel" style="background: #F6F5F1; border-top: 1px solid #E3E2DC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #E6EBFC; color: #22399E; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Android app</span>
+<div style="display: flex; align-items: center; gap: 14px"><img src="assets/app/icon-travel.svg" alt="" width="52" height="52" style="flex: none; width: 52px; height: 52px; border-radius: 13px; display: block; box-shadow: 0 4px 12px rgba(21,23,28,.12)"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15">Travel plans</h2></div>
+<p style="margin: 0; color: #3F4450; font-size: 17px">Everything for a trip in one place. What to pack, what's next and how to get there.</p>
+<ul style="margin: 0; padding-left: 20px; color: #2A2D35; display: flex; flex-direction: column; gap: 6px"><li>Checklist before departure, shared by the family</li><li>A live “next step” countdown on the day of travel</li><li>Day-by-day programme, transport and sights</li><li>Works offline, with your trips saved on the phone</li><li>Romanian and English</li><li>Export of the whole trip</li></ul>
+<div class="notes"><div class="notes-h">Behind the scenes</div><p class="notes-sub">What the crew caught while building it.</p><ul><li><img src="assets/roles/blake.png" alt="" width="40" height="40"><div><span class="who"><strong>Blake</strong> · Business Analyst</span><p>On a real trip the flight home left late and the app said the trip was over while everyone was still at the gate. Now it waits until you tap “We landed”.</p></div></li><li><img src="assets/roles/uma.png" alt="" width="40" height="40"><div><span class="who"><strong>Uma</strong> · UI/UX</span><p>A colleague opened it and didn’t know where to start. So now there’s a made-up trip to Lisbon you can play with before planning your own.</p></div></li><li><img src="assets/roles/quinn.png" alt="" width="40" height="40"><div><span class="who"><strong>Quinn</strong> · QA</span><p>I “flew” every trip in tests. The night before, the gate, a two-hour delay, the landing. I check every screen at each of those moments.</p></div></li></ul></div>
+<div class="get"><a class="btn" href="https://dragosd55.github.io/travel-plans-app/">Download for Android</a><span class="small">Free. Install steps and the full guide are on the download page.</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center"><div role="img" aria-label="Travel plans app, sample trip screen" style="width: 320px; max-width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid #E3E2DC; background: #F4F4F2; box-shadow: 0 12px 32px rgba(21,23,28,0.08); font-size: 14px">
+<div style="background: #2F6B5A; color: #FFFFFF; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 18px">Lisbon · 4–7 May</strong><span style="font-size: 13px">09:00</span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 10px">
+<div style="background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px"><strong>Before you leave · 6 of 8 done</strong><div style="height: 6px; background: #E3E2DC; border-radius: 3px"><div style="width: 75%; height: 6px; background: #2F6B5A; border-radius: 3px"></div></div><span style="color: #5A5F6B">☐ Charge the power bank<br>☐ Print the museum tickets</span></div>
+<div style="background: #15171C; color: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #F5C542; font-weight: 700">NEXT STEP · THU 4</span><span style="font-size: 34px; font-weight: 700; color: #F5C542">05:30</span><span>Taxi to the airport · in 20 h 30 min</span></div>
+<div style="background: #FFFFFF; border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px"><strong>Then</strong><span><b>07:10</b> Flight to Lisbon</span><span><b>10:40</b> Metro to the hotel</span><span><b>15:00</b> Check-in</span></div>
+</div>
+<div style="display: flex; justify-content: space-around; background: #FFFFFF; padding: 10px 0; font-size: 12px; color: #5A5F6B"><span style="color: #2F6B5A; font-weight: 700">Prepare</span><span>Days</span><span>Getting around</span><span>Sights</span></div>
+</div></div>
+</div>
+<div class="fc" role="region" aria-roledescription="carousel" aria-label="Travel plans up close"><div class="fc-head"><h3>Travel plans up close</h3><div class="fc-nav"><button type="button" class="prev" aria-label="Previous card">&#8592;</button><span class="fc-count" aria-live="polite"></span><button type="button" class="next" aria-label="Next card">&#8594;</button></div></div><div class="fc-stage" tabindex="0"><article class="fslide" aria-roledescription="slide" aria-label="1 of 6"><div class="pic"><img src="assets/app/travel-trips.png" alt="List of trips with the next one on top, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">The problem</span><h4>One place for every trip</h4><p>Flights, hotels and ideas used to live in chats, emails and notes. Now each trip has one page.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="2 of 6"><div class="pic"><img src="assets/app/travel-ai-form.png" alt="Form that writes the prompt for an AI, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Plan with any AI</span><h4>Ask once and import</h4><p>A form builds the prompt for you. Paste the answer back and check a preview before import.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="3 of 6"><div class="pic"><img src="assets/app/travel-next-step.png" alt="Next step card with the time and what follows, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">On the day</span><h4>What comes next</h4><p>The app shows the next step and how long until it.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="4 of 6"><div class="pic"><img src="assets/app/travel-flight.png" alt="Flight in the air with the estimated landing time, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Flights</span><h4>Landing time without signal</h4><p>An offline estimate from the ticket times. One tap when you take off or land.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="5 of 6"><div class="pic"><img src="assets/app/travel-checklist.png" alt="Checklist grouped by when to do each thing, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Before you leave</span><h4>Nothing forgotten</h4><p>A checklist grouped by moment plus a reminder the evening before.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="6 of 6"><div class="pic"><img src="assets/app/travel-share.png" alt="Share screen with what goes in the file, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Sharing</span><h4>A trip travels as a file</h4><p>Send the trip to someone else. Booking codes stay out unless you tick them.</p></div></article></div><div class="fc-dots"><button type="button" aria-label="Show card 1"></button><button type="button" aria-label="Show card 2"></button><button type="button" aria-label="Show card 3"></button><button type="button" aria-label="Show card 4"></button><button type="button" aria-label="Show card 5"></button><button type="button" aria-label="Show card 6"></button></div></div>
+</section>
+<section id="treatment" style="background: #FFFFFF; border-top: 1px solid #E3E2DC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<span style="align-self: flex-start; background: #E6EBFC; color: #22399E; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px">Private, offline Android app</span>
+<div style="display: flex; align-items: center; gap: 14px"><img src="assets/app/icon-treatment.svg" alt="" width="52" height="52" style="flex: none; width: 52px; height: 52px; border-radius: 13px; display: block; box-shadow: 0 4px 12px rgba(21,23,28,.12)"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; line-height: 1.15">Treatment Plan</h2></div>
+<p style="margin: 0; color: #3F4450; font-size: 17px">A medication schedule that stays on the phone. No internet, no account, no cloud.</p>
+<ul style="margin: 0; padding-left: 20px; color: #2A2D35; display: flex; flex-direction: column; gap: 6px"><li>Reminders that repeat until a dose is marked, with snooze from the notification</li><li>Medicines linked to each other, for example B two hours after A</li><li>As-needed medicines with a minimum pause and a daily maximum</li><li>Month calendar and when each plan ends</li><li>Romanian and English, light and dark theme</li></ul>
+<div class="notes"><div class="notes-h">Behind the scenes</div><p class="notes-sub">What the crew caught while building it.</p><ul><li><img src="assets/roles/blake.png" alt="" width="40" height="40"><div><span class="who"><strong>Blake</strong> · Business Analyst</span><p>What if you take the first pill an hour late? Everything linked to it moves too. Nobody asked for that. I did.</p></div></li><li><img src="assets/roles/quinn.png" alt="" width="40" height="40"><div><span class="who"><strong>Quinn</strong> · QA</span><p>Snooze opened the whole app instead of staying quiet. Annoying at 3 a.m. Fixed. It now snoozes right from the notification.</p></div></li><li><img src="assets/roles/archie.png" alt="" width="40" height="40"><div><span class="who"><strong>Archie</strong> · Architect</span><p>It has no internet permission at all. I sent the linked medicines version back three times before I let it ship.</p></div></li></ul></div>
+<div class="get tp-get"><a class="btn tp-on" href="https://solocrew-app.github.io/treatment-plan/">Download for Android</a><span class="btn off tp-off" aria-disabled="true">Coming soon</span><span class="small"><strong>Not medical advice.</strong> Treatment Plan only helps you remember when to take your medicines. It does not replace your doctor, your pharmacist or the leaflet.</span></div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center"><div role="img" aria-label="Treatment Plan: today screen with sample medicines" style="width: 268px; max-width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid #E3E2DC; background: #F6F7F6; box-shadow: 0 12px 32px rgba(21,23,28,0.08); display: flex; flex-direction: column; font-size: 14px; color: #15171C"><div style="padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 12px"><strong style="font-size: 20px">Treatment Plan</strong><div style="display: flex; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 12px; padding: 8px 12px"><span>‹</span><strong style="font-size: 14px">Today, Sunday 13 December</strong><span>›</span></div><strong style="font-size: 18px">14:00</strong><div style="background: #FFFFFF; border: 2px solid #C93C3C; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>Medicine A</strong><span style="font-size: 13px; color: #5A5F6B">1 tablet</span></div><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #FCE8E8; color: #A82828">Overdue</span></div><div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 18px">22:00</strong><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">Mark all taken (2)</span></div><div style="background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>Medicine A</strong><span style="font-size: 13px; color: #5A5F6B">1 tablet</span></div><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF0EE; color: #3F4450">Next</span></div><div style="background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 14px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><div style="display: flex; flex-direction: column; gap: 2px"><strong>Medicine B</strong><span style="font-size: 13px; color: #5A5F6B">5 ml</span></div><span style="font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #EEF0EE; color: #3F4450">Next</span></div></div><div style="margin-top: auto; display: flex; border-top: 1px solid #E3E2DC; background: #FFFFFF"><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #4E7D66; font-weight: 700; box-shadow: inset 0 2px 0 #4E7D66">Today</span><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #5A5F6B">Plans</span><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #5A5F6B">Settings</span></div></div><div role="img" aria-label="Treatment Plan: settings screen" style="width: 268px; max-width: 100%; border-radius: 22px; overflow: hidden; border: 1px solid #E3E2DC; background: #F6F7F6; box-shadow: 0 12px 32px rgba(21,23,28,0.08); display: flex; flex-direction: column; font-size: 14px; color: #15171C"><div style="padding: 16px 14px 12px; display: flex; flex-direction: column; gap: 14px"><strong style="font-size: 20px">Settings</strong><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 13px">Language</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">Română</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #4E7D66; background: #4E7D66; color: #FFFFFF; font-size: 13px; font-weight: 600">English</span></div></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 13px">Repeat if a dose is not marked</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">No</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">10 min</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">15 min</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #4E7D66; background: #4E7D66; color: #FFFFFF; font-size: 13px; font-weight: 600">30 min</span></div></div><div style="display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 13px">Snooze from the notification</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #4E7D66; background: #4E7D66; color: #FFFFFF; font-size: 13px; font-weight: 600">5 min</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">10 min</span><span style="display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1px solid #E3E2DC; background: #FFFFFF; font-size: 13px; font-weight: 600">15 min</span></div></div><div style="background: #FFFFFF; border: 1px solid #E3E2DC; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 13px">Privacy</strong><span style="font-size: 13px; color: #5A5F6B">No internet access. Your plans and history stay on this phone, with no account or cloud.</span></div></div><div style="margin-top: auto; display: flex; border-top: 1px solid #E3E2DC; background: #FFFFFF"><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #5A5F6B">Today</span><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #5A5F6B">Plans</span><span style="flex: 1; text-align: center; padding: 12px 0; font-size: 13px; color: #4E7D66; font-weight: 700; box-shadow: inset 0 2px 0 #4E7D66">Settings</span></div></div></div>
+</div>
+<div class="fc" role="region" aria-roledescription="carousel" aria-label="Treatment Plan up close"><div class="fc-head"><h3>Treatment Plan up close</h3><div class="fc-nav"><button type="button" class="prev" aria-label="Previous card">&#8592;</button><span class="fc-count" aria-live="polite"></span><button type="button" class="next" aria-label="Next card">&#8594;</button></div></div><div class="fc-stage" tabindex="0"><article class="fslide" aria-roledescription="slide" aria-label="1 of 6"><div class="pic"><img src="assets/app/treatment-today.png" alt="Today screen with taken, overdue and next doses, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">The problem</span><h4>A plain alarm is not enough</h4><p>Some medicines come at set times, some after another one and some only when needed.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="2 of 6"><div class="pic"><img src="assets/app/treatment-linked.png" alt="Form that links one medicine to another, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Linked medicines</span><h4>One follows the other</h4><p>Set a medicine to come a few hours after another. If the first is late the second moves too.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="3 of 6"><div class="pic"><img src="assets/app/treatment-as-needed.png" alt="As needed medicine with the next possible times, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">As needed</span><h4>When is the next dose allowed?</h4><p>Set a minimum pause and a daily maximum. The app shows the next possible time.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="4 of 6"><div class="pic"><img src="assets/app/treatment-calendar.png" alt="Month calendar with one mark per day, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">The calendar</span><h4>A month at a glance</h4><p>One mark per day and a short summary, so a missed day is easy to spot.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="5 of 6"><div class="pic"><img src="assets/app/treatment-settings.png" alt="Settings screen with the privacy note, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Private by design</span><h4>It never goes online</h4><p>The app has no internet permission. Nothing is synced and nothing leaves the phone.</p></div></article><article class="fslide" aria-roledescription="slide" aria-label="6 of 6"><div class="pic"><img src="assets/app/treatment-disclaimer.png" alt="First launch screen that says the app is not medical advice, sample data" loading="lazy" draggable="false"></div><div class="tx"><span class="k">Good to know</span><h4>A reminder, not advice</h4><p>It helps you follow a plan you already have. Doses and changes stay with your doctor.</p></div></article></div><div class="fc-dots"><button type="button" aria-label="Show card 1"></button><button type="button" aria-label="Show card 2"></button><button type="button" aria-label="Show card 3"></button><button type="button" aria-label="Show card 4"></button><button type="button" aria-label="Show card 5"></button><button type="button" aria-label="Show card 6"></button></div></div>
+</section>
+
+<section id="crew" class="wrap" style="display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="pill" style="background:#FFF1E6;color:#A3360A">The crew</span><h2 class="t">Seven roles behind every app</h2><p class="lead">Every release goes past the same seven roles. They ask the awkward questions before anyone writes code. Tap a card to hear from them.</p></div>
+<div class="crew">
+<div class="role-card" role="button" tabindex="0" data-role="blake">
+<div class="rc-top"><img src="assets/roles/blake.png" alt="" width="56" height="56"><div><strong>Blake</strong><span>Business Analyst</span></div></div>
+<p>Asks what happens when real life does not follow the plan. Late flights, missed doses, midnight.</p>
+<p class="quip">“But what happens when…?”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="uma">
+<div class="rc-top"><img src="assets/roles/uma.png" alt="" width="56" height="56"><div><strong>Uma</strong><span>UI/UX Designer</span></div></div>
+<p>Draws every screen before any code. Big buttons, one tap where possible, made for one hand.</p>
+<p class="quip">“Let me draw it first.”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="parker">
+<div class="rc-top"><img src="assets/roles/parker.png" alt="" width="56" height="56"><div><strong>Parker</strong><span>Product Owner</span></div></div>
+<p>Keeps each version small and decides what can wait. Ideas go on the list, not into a rush.</p>
+<p class="quip">“Ship small. Then improve.”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="archie">
+<div class="rc-top"><img src="assets/roles/archie.png" alt="" width="56" height="56"><div><strong>Archie</strong><span>Solution Architect</span></div></div>
+<p>Checks where every bit of data lives. Reviews each release for security and privacy.</p>
+<p class="quip">“Where does the data live?”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="dexter">
+<div class="rc-top"><img src="assets/roles/dexter.png" alt="" width="56" height="56"><div><strong>Dexter</strong><span>Developer</span></div></div>
+<p>Builds only what was agreed. Good ideas found on the way come back as a question first.</p>
+<p class="quip">“Approved? Then I’m on it.”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="quinn">
+<div class="rc-top"><img src="assets/roles/quinn.png" alt="" width="56" height="56"><div><strong>Quinn</strong><span>QA Engineer</span></div></div>
+<p>Tries to break every release on a small phone, offline and at the worst possible moment.</p>
+<p class="quip">“I tried to break it. Twice.”</p>
+</div>
+<div class="role-card" role="button" tabindex="0" data-role="owen">
+<div class="rc-top"><img src="assets/roles/owen.png" alt="" width="56" height="56"><div><strong>Owen</strong><span>DevOps Engineer</span></div></div>
+<p>Signs every build the same way so an update installs over the old version and keeps your data.</p>
+<p class="quip">“There’s always a way back.”</p>
+</div>
+</div>
+</section>
+
+<section style="background: #15171C; color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 28px; padding-top: 64px; padding-bottom: 64px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 680px"><h2 class="t">Two checkpoints before every release</h2><p style="margin: 0; color: #C9CCD4; font-size: 17px">The crew won't skip a step, even when the maker is in a hurry.</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 12px">
+<div style="flex: 1 1 180px; border: 1px solid #3A3E48; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #A9AEB8">Define</span><strong>Blake, Uma, Parker</strong><span style="font-size: 14px; color: #C9CCD4">What it must do, the screens, what goes in</span></div>
+<div style="flex: 1 1 180px; background: #2E4FD8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #DCE3FF">Checkpoint 1</span><strong>Agreed first</strong><span style="font-size: 14px; color: #E9EDFF">No code before this</span></div>
+<div style="flex: 1 1 180px; border: 1px solid #3A3E48; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #A9AEB8">Build</span><strong>Archie, Dexter</strong><span style="font-size: 14px; color: #C9CCD4">Design, code, a separate review</span></div>
+<div style="flex: 1 1 180px; border: 1px solid #3A3E48; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #A9AEB8">Check</span><strong>Quinn, Owen</strong><span style="font-size: 14px; color: #C9CCD4">Tests, signed build, a way back</span></div>
+<div style="flex: 1 1 180px; background: #2E4FD8; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; color: #DCE3FF">Checkpoint 2</span><strong>Ready for your phone</strong><span style="font-size: 14px; color: #E9EDFF">Tested and reviewed</span></div>
+</div>
+</div>
+</section>
+
+<section id="privacy" class="wrap" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 class="t">Your data stays with you</h2><p class="lead">The same rules for every app on this site.</p></div>
+<div class="promise">
+<div><span class="ico" aria-hidden="true">📱</span><strong>On your phone</strong><span>Trips and medicines are saved on the phone. There is no cloud copy unless you make one yourself.</span></div>
+<div><span class="ico" aria-hidden="true">🙅</span><strong>No account</strong><span>No account, no email, no password.</span></div>
+<div><span class="ico" aria-hidden="true">🔕</span><strong>No ads or tracking</strong><span>No analytics in the apps or on this site. No cookies.</span></div>
+<div><span class="ico" aria-hidden="true">🔏</span><strong>Signed updates</strong><span>Every version is signed with the same key, so it installs over the old one and keeps your data.</span></div>
+</div>
+</section>
+
+<section id="faq" class="wrap" style="display: flex; flex-direction: column; gap: 14px; padding-top: 0">
+<h2 class="t">Questions</h2>
+<details><summary>Are the apps really free?</summary><p>Yes. No ads, no subscriptions and no in-app purchases.</p></details>
+<details><summary>Why aren’t they on Google Play?</summary><p>For now you install them from a file on each app’s download page. Android asks you to confirm once. The page shows every step and the app tells you when a new version is ready.</p></details>
+<details><summary>Do you collect any of my data?</summary><p>No. There is no account and no tracking. Your trips and your medicines stay on your phone. Travel plans only goes online for the weather, live departures and the check for a new version. It never sends your trips anywhere.</p></details>
+<details><summary>Is there an iPhone version?</summary><p>Not for now. Both apps are for Android.</p></details>
+<details><summary>Who is SoloCrew?</summary><p>One person who builds apps with a crew of seven AI roles. The roles ask questions, draw screens, review the code and test it. A human makes every decision and tests every release.</p></details>
+<details><summary>How do I suggest something or report a bug?</summary><p>Each app has a feedback link inside it. Every message is read.</p></details>
+</section>
+
+<footer style="border-top: 1px solid #E3E2DC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #5A5F6B">
+<span>© 2026 SoloCrew</span>
+<div style="display: flex; gap: 20px"><a href="privacy.html" style="color: #5A5F6B">Privacy</a></div>
+</div>
+</footer>
+</div>
+<div id="peek"><img alt="" src="assets/roles/blake.png" width="48" height="48"><div class="b"><strong></strong><span></span><button type="button" aria-label="Close">×</button></div></div>
+<script>
+(function(){[].forEach.call(document.querySelectorAll('.fc'),function(w){var st=w.querySelector('.fc-stage'),sl=[].slice.call(w.querySelectorAll('.fslide')),dots=[].slice.call(w.querySelectorAll('.fc-dots button')),cnt=w.querySelector('.fc-count'),i=0,n=sl.length;
+function go(k){i=(k+n)%n;sl.forEach(function(s,j){var on=j===i;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});dots.forEach(function(d,j){d.setAttribute('aria-current',j===i?'true':'false')});cnt.textContent=(i+1)+' / '+n}
+w.querySelector('.prev').addEventListener('click',function(){go(i-1)});w.querySelector('.next').addEventListener('click',function(){go(i+1)});
+dots.forEach(function(d,j){d.addEventListener('click',function(){go(j)})});
+st.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}});
+var x0=null,y0=0;st.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY});
+st.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){go(dx<0?i+1:i-1)}});
+st.addEventListener('pointercancel',function(){x0=null});go(0);});})();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var chat=document.getElementById('hero-chat');
+var msgs=[].slice.call(chat.querySelectorAll('.msg')), typing=chat.querySelector('.typing'), replay=document.getElementById('replay'), timers=[];
+function play(){
+ timers.forEach(clearTimeout); timers=[]; replay.style.display='none';
+ msgs.forEach(function(m){m.classList.add('on')}); replay.style.display='block';
+ chat.style.minHeight=chat.offsetHeight+'px';
+ msgs.forEach(function(m){m.classList.remove('on')}); replay.style.display='none';
+ if(reduce){msgs.forEach(function(m){m.classList.add('on')});return;}
+ var t=300;
+ msgs.forEach(function(m,i){
+  var isRole=i>0&&i<msgs.length-1;
+  if(isRole){timers.push(setTimeout(function(){chat.insertBefore(typing,m); typing.classList.add('on')},t)); t+=750;}
+  timers.push(setTimeout(function(){typing.classList.remove('on'); m.classList.add('on'); if(i===msgs.length-1) replay.style.display='block';},t));
+  t+=isRole?450:600;
+ });
+}
+replay.addEventListener('click',play);
+if('IntersectionObserver' in window){var away=true;new IntersectionObserver(function(e){if(e[0].isIntersecting){if(away){away=false;play();}}else{away=true;}},{threshold:0}).observe(chat);} else play();
+var peek=document.getElementById('peek'), pImg=peek.querySelector('img'), pWho=peek.querySelector('strong'), pTxt=peek.querySelector('span'), current=null, showT, hideT;
+function show(key,role,who,text,timed){if(current===key&&peek.classList.contains('on')){if(timed){clearTimeout(hideT);hideT=setTimeout(function(){hide();current=null},4000);}return;}clearTimeout(showT);clearTimeout(hideT);var swap=peek.classList.contains('on');if(swap)hide();current=key;
+ showT=setTimeout(function(){pImg.src='assets/roles/'+role+'.png';pWho.textContent=who;pTxt.textContent=text;peek.classList.add('on');if(timed)hideT=setTimeout(function(){hide();current=null},4000);},swap?300:0);}
+function hide(){peek.classList.remove('on')}
+var closed={};
+peek.querySelector('button').addEventListener('click',function(){if(current)closed[current]=true;hide();});
+var spots=[["travel", "quinn", "Quinn · QA", "I went through a whole trip hour by hour. Even the delayed landing."], ["treatment", "archie", "Archie · Architect", "No internet permission at all. I check it on every release."], ["crew", "parker", "Parker · Product Owner", "Small first. Then better. That is the whole plan."], ["privacy", "owen", "Owen · DevOps", "Every update is signed the same way. Your data stays put."], ["faq", "blake", "Blake · Business Analyst", "I asked the awkward questions already. Answers below."]];
+if('IntersectionObserver' in window){
+ var o=new IntersectionObserver(function(es){es.forEach(function(e){var sp=null;spots.forEach(function(x){if(x[0]===e.target.id)sp=x;});
+  if(e.isIntersecting){if(!closed[sp[0]])show(sp[0],sp[1],sp[2],sp[3]);}else{closed[sp[0]]=false;if(current===sp[0]){clearTimeout(showT);hide();current=null;}}});},{rootMargin:'-45% 0px -45% 0px',threshold:0});
+ spots.forEach(function(sp){var el=document.getElementById(sp[0]);if(el)o.observe(el);});
+}
+/* Tap or hover a crew card: that role says their line. */
+[].forEach.call(document.querySelectorAll('.role-card'),function(c){
+ function say(){var k=c.getAttribute('data-role');show('card-'+k,k,c.querySelector('strong').textContent+' · '+c.querySelector('.rc-top span').textContent,c.querySelector('.quip').textContent.replace(/[“”]/g,''),true);}
+ c.addEventListener('click',say);c.addEventListener('focus',say);c.addEventListener('mouseenter',say);
+});
+/* A role never sits on top of a Download button: step aside while one is near the bottom of the screen. */
+if('IntersectionObserver' in window){var near={};var ob=new IntersectionObserver(function(es){es.forEach(function(e){near[e.target.dataset.k]=e.isIntersecting;});
+ peek.classList.toggle('away',Object.keys(near).some(function(k){return near[k];}));},{rootMargin:'-55% 0px 0px 0px',threshold:0});
+ [].forEach.call(document.querySelectorAll('.get .btn'),function(b,i){b.dataset.k=i;ob.observe(b);});}
+})();
+</script>
+</body>
+</html>
