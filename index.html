@@ -123,7 +123,7 @@ body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{di
 #peek.away{visibility:hidden!important}
 #peek .b{padding-right:44px!important}
 #peek button{top:0!important;right:0!important;min-width:44px;min-height:44px}
-#replay{min-height:44px} .fc-nav button{padding:0;color:#22399E;border-color:#CFCDC4;box-shadow:0 2px 6px rgba(21,23,28,.06);transition:background .2s,color .2s,border-color .2s} .fc-nav button:hover,.fc-nav button:focus-visible{background:#22399E;color:#fff;border-color:#22399E} .fc-nav button svg{display:block}
+#replay{min-height:44px;margin-top:-10px} .fc-nav button{padding:0;color:#22399E;border-color:#CFCDC4;box-shadow:0 2px 6px rgba(21,23,28,.06);transition:background .2s,color .2s,border-color .2s} .fc-nav button:hover,.fc-nav button:focus-visible{background:#22399E;color:#fff;border-color:#22399E} .fc-nav button svg{display:block}
 .fc-dots{gap:34px!important}
 @media (max-width:400px){#travel .fc-dots{gap:24px!important} #travel .fc-dots button::before{width:34px}}
 .fc-dots button{position:relative}
@@ -341,7 +341,7 @@ var msgs=[].slice.call(chat.querySelectorAll('.msg')), typing=chat.querySelector
 function play(){
  timers.forEach(clearTimeout); timers=[]; replay.style.display='none';
  msgs.forEach(function(m){m.classList.add('on')}); replay.style.display='block';
- chat.style.minHeight=chat.offsetHeight+'px';
+ chat.style.boxSizing='border-box'; chat.style.minHeight=''; chat.style.minHeight=chat.offsetHeight+'px';
  msgs.forEach(function(m){m.classList.remove('on')}); replay.style.display='none';
  if(reduce){msgs.forEach(function(m){m.classList.add('on')});return;}
  var t=300;
