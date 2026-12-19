@@ -343,12 +343,12 @@ function play(){
  msgs.forEach(function(m){m.classList.add('on')}); replay.style.display='block';
  chat.style.boxSizing='border-box'; chat.style.minHeight=''; chat.style.minHeight=chat.offsetHeight+'px';
  msgs.forEach(function(m){m.classList.remove('on')}); replay.style.display='none';
- if(reduce){msgs.forEach(function(m){m.classList.add('on')});return;}
+ if(reduce){msgs.forEach(function(m){m.classList.add('on')});chat.style.minHeight='';return;}
  var t=300;
  msgs.forEach(function(m,i){
   var isRole=i>0&&i<msgs.length-1;
   if(isRole){timers.push(setTimeout(function(){chat.insertBefore(typing,m); typing.classList.add('on')},t)); t+=750;}
-  timers.push(setTimeout(function(){typing.classList.remove('on'); m.classList.add('on'); if(i===msgs.length-1) replay.style.display='block';},t));
+  timers.push(setTimeout(function(){typing.classList.remove('on'); m.classList.add('on'); if(i===msgs.length-1){replay.style.display='block';chat.style.minHeight='';}},t));
   t+=isRole?450:600;
  });
 }
