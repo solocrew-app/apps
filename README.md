@@ -7,7 +7,7 @@ Plain HTML and CSS, no build step and no tracking. Screens show invented sample 
 
 - `index.html`: the apps, the crew, privacy promises and questions
 - `privacy.html`: what this site and the apps do with data
-- `release-notes/<app>/`: a "What's new" page per public app, in plain words, newest first. The apps link here from Settings › About.
+- `release-notes/<app>/`: a "What's new" page per public app, in plain words, newest first. The apps link here from Settings › About (Travel plans from 1.12.0, Treatment Plan from its next version).
 - `assets/`: app screens with sample data, role pictures and self-hosted fonts (Inter and Space Grotesk, SIL Open Font License, see `assets/fonts/`)
 
 The download pages and APK files live in each app's own repository. This site only links to them.
