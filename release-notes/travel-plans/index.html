@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What’s new in Travel plans: SoloCrew</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>body{margin:0} html{scroll-behavior:smooth} a:focus-visible{outline:3px solid #2E4FD8;outline-offset:2px}
+.hl{background:linear-gradient(transparent 62%,#FFE08A 62%,#FFE08A 92%,transparent 92%) no-repeat;background-size:100% 100%;padding:0 2px}
+.js .hl{background-size:0% 100%;animation:hl 0.9s 0.4s ease-out forwards}
+@keyframes hl{to{background-size:100% 100%}}
+.js #hero-chat .msg:not(.on){display:none!important}
+.js #hero-chat .msg.on{display:flex;animation:pop .35s ease}
+.js #hero-chat span.msg.on{display:block}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{display:none;align-self:flex-start;gap:4px;padding:10px 12px;background:#F6F5F1;border-radius:4px 14px 14px 14px;margin-left:46px}
+.typing.on{display:flex}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9A9DA6;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+#replay{display:none;align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-size:13px;color:#22399E;cursor:pointer;text-decoration:underline}
+.role-card{transition:transform .2s ease,box-shadow .2s ease}
+.role-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(21,23,28,.08)}
+.quip{margin:auto 0 0;padding-top:4px;font-size:14px;color:#22399E;font-style:italic}
+#peek{font-family:Inter,system-ui,sans-serif;color:#15171C;position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(340px,calc(100vw - 32px));display:flex;align-items:flex-end;gap:10px;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .3s ease,transform .3s ease}
+#peek.on{opacity:1;transform:none;pointer-events:auto}
+#peek img{width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 4px 12px rgba(21,23,28,.18)}
+#peek .b{background:#FFFFFF;border:1px solid #E3E2DC;border-radius:14px 14px 4px 14px;padding:10px 32px 10px 12px;box-shadow:0 10px 28px rgba(21,23,28,.12);font-size:14px;line-height:1.45;position:relative}
+#peek strong{display:block;font-size:12px;color:#5A5F6B;font-weight:600}
+#peek button{position:absolute;top:4px;right:6px;background:none;border:0;font-size:18px;line-height:1;color:#5A5F6B;cursor:pointer;padding:4px}
+@media (prefers-reduced-motion: reduce){.js .hl{animation:none;background-size:100% 100%}.js #hero-chat .msg.on{animation:none}.typing i{animation:none}.role-card,#peek{transition:none}}
+
+.site-header{position:sticky;top:0;z-index:40;background:rgba(246,245,241,.94)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+section[id],main{scroll-margin-top:32px}
+@media (max-width:720px){.hdr-inner{display:grid!important;grid-template-columns:1fr auto;padding:10px 16px!important;gap:6px 12px!important}.hdr-nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow-x:auto;gap:0 18px!important;scrollbar-width:none;margin:0 -16px;padding:0 16px}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{white-space:nowrap;padding:8px 0!important}.hdr-join{padding:9px 14px!important;font-size:14px!important;grid-column:2;grid-row:1}section[id],main{scroll-margin-top:56px}}
+
+@media (max-width:720px){.hdr-inner{display:grid!important;grid-template-columns:1fr auto;padding:10px 16px!important;gap:6px 12px!important}.hdr-nav{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;overflow-x:auto;gap:0 18px!important;scrollbar-width:none;margin:0 -16px;padding:0 16px}.hdr-nav::-webkit-scrollbar{display:none}.hdr-nav a{white-space:nowrap;padding:8px 0!important}.hdr-join{padding:9px 14px!important;font-size:14px!important;grid-column:2;grid-row:1}section[id],main{scroll-margin-top:56px}}
+
+.fc{--g:max(24px,calc((100% - 1160px)/2 + 24px));padding:0 var(--g) 64px}
+.fc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 14px}
+.fc-head h3{margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px}
+.fc-nav{display:flex;gap:8px;align-items:center}
+.fc-nav button{width:44px;height:44px;border-radius:999px;border:1px solid #CFCDC4;background:#fff;color:#1B1D22;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.fc-nav button:hover{border-color:#22399E;color:#22399E}
+.fc-count{font-size:13px;color:#6B6F7A;min-width:44px;text-align:center}
+.fc-stage{display:grid;border:1px solid #E3E2DC;border-radius:22px;background:#fff;overflow:hidden;touch-action:pan-y;box-shadow:0 10px 30px rgba(21,23,28,.06)}
+#treatment .fc-stage,#home .fc-stage{background:#F6F5F1}
+.fc-stage:focus-visible{outline:2px solid #22399E;outline-offset:3px}
+.fslide{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.fslide.on{opacity:1;visibility:visible;transition:opacity .6s ease,visibility 0s}
+.fslide .pic{background:#E9ECF5;height:100%;min-height:460px;display:flex;justify-content:center;align-items:center;padding:32px;box-sizing:border-box}
+.fslide .pic img{width:100%;max-width:280px;max-height:520px;object-fit:contain;object-position:top;border-radius:18px;box-shadow:0 14px 34px rgba(21,23,28,.16);transform:translateY(10px);transition:transform .7s ease}
+.fslide.on .pic img{transform:none}
+.fslide .pic.wide img{max-width:460px}
+.fslide .tx{padding:40px 44px;display:flex;flex-direction:column;gap:12px}
+.fslide .k{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#22399E}
+.fslide h4{margin:0;font-family:'Space Grotesk',sans-serif;font-size:32px;line-height:1.15}
+.fslide p{margin:0;color:#3F4450;font-size:18px;line-height:1.55;max-width:440px}
+.fc-dots{display:flex;gap:8px;justify-content:center;padding-top:16px}
+.fc-dots button{width:10px;height:10px;padding:0;border-radius:999px;border:0;background:#CFCDC4;cursor:pointer;transition:width .3s,background .3s}
+.fc-dots button[aria-current="true"]{width:28px;background:#22399E}
+@media (max-width:760px){.fslide{grid-template-columns:1fr;align-items:start}.fslide .pic{min-height:0;height:380px;padding:22px 22px 0;align-items:flex-start;overflow:hidden}.fslide .pic.wide{height:auto;padding:22px}.fslide .pic img{max-height:none}.fslide .tx{padding:22px 22px 26px}.fslide h4{font-size:24px}.fslide p{font-size:16px}.fc-count{display:none}}
+@media (prefers-reduced-motion:reduce){.fslide,.fslide.on,.fslide .pic img{transition:none}}
+
+.wrap{max-width:1160px;margin:0 auto;padding:72px 24px}
+h2.t{margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;line-height:1.15}
+.lead{margin:0;color:#3F4450;font-size:17px;max-width:640px}
+.pill{align-self:flex-start;background:#E6EBFC;color:#22399E;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.btn{display:inline-block;background:#2E4FD8;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:10px;min-height:20px}
+.btn.ghost{background:#fff;color:#15171C;border:1px solid #CFCDC5;padding:13px 21px}
+.btn.off{background:#E3E2DC;color:#5A5F6B;cursor:default}
+.get{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.small{font-size:14px;color:#5A5F6B;max-width:440px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:16px;display:flex;gap:12px;align-items:flex-start;color:#15171C;text-decoration:none}
+.tile img{flex:none;width:44px;height:44px;border-radius:11px}
+.tile span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile em{font-style:normal;font-size:13px;color:#5A5F6B}
+.soon{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#FFF1E6;color:#A3360A;padding:2px 8px;border-radius:999px;vertical-align:2px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.role-card{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;cursor:default}
+.role-card:focus-visible{outline:3px solid #2E4FD8;outline-offset:2px}
+.rc-top{display:flex;align-items:center;gap:12px}
+.rc-top img{flex:none;width:56px;height:56px;border-radius:50%;transition:transform .3s ease}
+.role-card:hover .rc-top img,.role-card:focus .rc-top img{transform:rotate(-8deg) scale(1.08)}
+.rc-top div{display:flex;flex-direction:column}
+.rc-top strong{font-size:17px}.rc-top span{font-size:14px;color:#5A5F6B}
+.role-card p{margin:0;color:#3F4450;font-size:15px}
+.promise{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.promise div{background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.promise strong{font-size:17px}.promise span{color:#3F4450;font-size:15px}
+.promise .ico{font-size:24px}
+details{background:#fff;border:1px solid #E3E2DC;border-radius:14px;padding:0 18px}
+details summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:24px;list-style-position:outside}
+details p{margin:0 0 16px;color:#3F4450}
+.chat-h{display:flex;flex-direction:column;gap:2px;padding-bottom:12px;border-bottom:1px solid #E3E2DC}
+.chat-h strong{font-family:'Space Grotesk',sans-serif;font-size:17px}.chat-h span{font-size:14px;color:#5A5F6B}
+.strip{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E3E2DC;border-radius:14px;padding:12px 14px;color:#3F4450;text-decoration:none;font-size:15px;max-width:560px}
+.strip strong{color:#15171C}
+.faces{display:flex;flex:none}.faces img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;margin-left:-10px;transition:transform .25s ease}.faces img:first-child{margin-left:0}
+.strip:hover .faces img{transform:translateY(-3px)}
+@media (max-width:520px){.strip{flex-direction:column;align-items:flex-start}}
+.notes{background:#FFF7F0;border:1px solid #F3C9A8;border-radius:16px;padding:16px 18px}
+.notes-h{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#A3360A}
+.notes-sub{margin:2px 0 10px;font-size:14px;color:#5A5F6B}
+.notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.notes li{display:flex;gap:10px;align-items:flex-start}
+.notes li img{flex:none;width:40px;height:40px;border-radius:50%}
+.notes .who{font-size:13px;color:#5A5F6B}.notes .who strong{color:#15171C}
+.notes li p{margin:2px 0 0;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 12px;font-size:15px;color:#2A2D35}
+body[data-treatment=soon] .tp-on{display:none}
+body:not([data-treatment=soon]) .tp-off,body:not([data-treatment=soon]) .soon{display:none}
+#peek.away{opacity:0!important;pointer-events:none!important}
+@media (max-width:720px){.hdr-join{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}h2.t{font-size:28px}.wrap{padding:56px 16px}.tiles{grid-template-columns:1fr}}
+#peek{visibility:hidden;transition:opacity .3s ease,transform .3s ease,visibility 0s linear .3s}
+#peek.on{visibility:visible;transition:opacity .3s ease,transform .3s ease,visibility 0s}
+#peek.away{visibility:hidden!important}
+#peek .b{padding-right:44px!important}
+#peek button{top:0!important;right:0!important;min-width:44px;min-height:44px}
+#replay{min-height:44px;margin-top:-10px} .fc-nav button{padding:0;color:#22399E;border-color:#CFCDC4;box-shadow:0 2px 6px rgba(21,23,28,.06);transition:background .2s,color .2s,border-color .2s} .fc-nav button:hover,.fc-nav button:focus-visible{background:#22399E;color:#fff;border-color:#22399E} .fc-nav button svg{display:block}
+.fc-dots{gap:34px!important}
+@media (max-width:400px){#travel .fc-dots{gap:24px!important} #travel .fc-dots button::before{width:34px}}
+.fc-dots button{position:relative}
+.fc-dots button::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+html:not(.js) .fslide{opacity:1;visibility:visible;grid-area:auto}
+html:not(.js) .fc-nav,html:not(.js) .fc-dots{display:none!important}
+.hdr-nav a{min-height:44px;box-sizing:border-box;display:inline-flex!important;align-items:center}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.rc-top img,.faces img,.fc-dots button,#peek,#peek.on{transition:none!important}}
+
+.rn-card{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #E3E2DC;border-radius:16px;padding:12px 16px;margin:4px 0 14px;text-decoration:none;color:#3F4450;font-size:14px;line-height:1.4;max-width:520px;box-sizing:border-box}
+.rn-card .t strong{display:block;color:#15171C;font-size:15px}
+.rn-card .go{font-weight:600;color:#22399E;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.rn-card:hover,.rn-card:focus-visible{border-color:#22399E}
+</style>
+<style>
+.rn{max-width:720px;margin:0 auto;padding:28px 24px 72px}
+.rn .crumb{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#22399E;text-decoration:none}
+.rn .app{display:flex;align-items:center;gap:14px;margin:6px 0 8px}
+.rn .app img{width:48px;height:48px;border-radius:12px}
+.rn h1{margin:0;font-family:'Space Grotesk',sans-serif;font-size:36px;line-height:1.15}
+.rn .sub{margin:0 0 22px;color:#3F4450;font-size:17px;line-height:1.55}
+.rn .sub a{color:#22399E}
+.ver{background:#fff;border:1px solid #E3E2DC;border-radius:18px;padding:20px 22px 18px;margin-bottom:14px}
+.ver .vh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ver .vh b{font-family:'Space Grotesk',sans-serif;font-size:22px}
+.ver .date{font-size:14px;color:#5A5F6B}
+.latest{display:inline-block;font-size:12px;font-weight:700;color:#1F6B4A;background:#DDF2E7;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:3px}
+.ver .lead{margin:8px 0 2px;color:#3F4450;font-size:16px;line-height:1.5}
+.grp{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:14px 0 4px}
+.grp.new{color:#22399E}.grp.imp{color:#8A5A00}.grp.chg{color:#22399E}.grp.fix{color:#1F6B4A}.grp.prv{color:#6B3FA0}
+.ver ul{margin:0;padding-left:20px}.ver li{font-size:16px;line-height:1.5;margin:5px 0;color:#2A2D35}
+.shot{margin:14px 0 4px;border-radius:14px;background:#F6F5F1;border:1px solid #E3E2DC;padding:10px}
+.shot img{display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border-radius:10px}
+.shot .cap{font-size:13px;color:#5A5F6B;margin-top:8px;text-align:center}
+details.older summary{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #CFCDC4;border-radius:12px;font-weight:600;color:#22399E;background:#fff;cursor:pointer;list-style:none;margin:4px 0 14px}
+details.older summary::-webkit-details-marker{display:none}
+details.older[open] summary{display:none}
+.rn .foot{font-size:14px;color:#5A5F6B;margin-top:18px}
+@media (max-width:720px){.rn{padding:16px 16px 56px}.rn h1{font-size:30px}.ver{padding:18px 16px 16px}}
+</style></head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #F6F5F1; color: #15171C; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55">
+<header class="site-header" style="border-bottom: 1px solid #E3E2DC; background: #F6F5F1">
+<div class="hdr-inner" style="max-width: 1160px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="../../" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171C">
+<img src="../../assets/logo-tile.svg" alt="" width="36" height="36" style="display: block; width: 36px; height: 36px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">SoloCrew</span>
+</a>
+<nav class="hdr-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px">
+<a href="../../#travel" style="color: #3F4450; text-decoration: none; padding: 10px 0">Travel plans</a>
+<a href="../../#treatment" style="color: #3F4450; text-decoration: none; padding: 10px 0">Treatment Plan</a>
+<a href="../../#crew" style="color: #3F4450; text-decoration: none; padding: 10px 0">The crew</a>
+<a href="../../#privacy" style="color: #3F4450; text-decoration: none; padding: 10px 0">Privacy</a>
+<a href="../../#faq" style="color: #3F4450; text-decoration: none; padding: 10px 0">FAQ</a>
+</nav>
+<a class="hdr-join" href="../../#apps" style="background: #2E4FD8; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 10px">Get the apps</a>
+</div>
+</header>
+<main class="rn">
+<a class="crumb" href="../../#travel">‹ Travel plans</a>
+<div class="app"><img src="../../assets/app/icon-travel.svg" alt=""><h1>What’s new</h1></div>
+<p class="sub">Every Travel plans update, newest first. To update, download the new version and install it over the old one: your trips stay. <a href="https://solocrew-app.github.io/travel-plans-app/">Download page</a></p>
+<article class="ver" id="v1.11.2"><div class="vh"><span><b>1.11.2</b><span class="latest">Latest</span></span><span class="date">20 Dec 2026</span></div><p class="lead">Simpler update checks.</p><div class="grp imp">Improved</div><ul><li>The &quot;New version&quot; card looks the same in all our apps. &quot;Not now&quot; hides it until the next version comes out.</li><li>The app checks for a new version at most once a day.</li><li>Settings › New versions shows your version and has a &quot;Check now&quot; button. It tells you if you are up to date, if there is no internet or if the page is not answering.</li></ul></article><article class="ver" id="v1.11.1"><div class="vh"><span><b>1.11.1</b></span><span class="date">19 Dec 2026</span></div><div class="grp chg">Changed</div><ul><li>&quot;+ Add&quot; is now a round button at the bottom right of the trip list. It opens a short menu: &quot;I have a booking&quot; or &quot;Start from scratch&quot;.</li><li>A calmer red across the app, on the icon and on the start screen too.</li><li>With no trips coming up, the list now points you to &quot;+ Add&quot;.</li></ul></article><article class="ver" id="v1.11.0"><div class="vh"><span><b>1.11.0</b></span><span class="date">18 Dec 2026</span></div><p class="lead">Share your trip as a collage and add bookings from anywhere.</p><div class="grp new">New</div><ul><li>A new collage with 6 styles. Choose up to 9 photos, the layout, the background and the shapes. Tap a photo to zoom in and drag it to move it inside its frame.</li><li>Add a booking straight from the trip list, the new-trip form or a trip&#x27;s Info. A booking a few days outside the trip offers to move the trip&#x27;s dates.</li></ul><div class="grp imp">Improved</div><ul><li>&quot;How it went&quot; puts your favourite places on top, in your own order. Meals you rated count too.</li><li>Sharing shows the three most used cards first (Summary, Top with photos, Collage) and the rest under &quot;More&quot;.</li><li>Settings are grouped in four parts: About you, Notifications and phone, Your data, About. The full copy is now called &quot;Backup copy&quot;.</li><li>After you fly home, the clock and the last steps show home time.</li><li>The &quot;We landed&quot; message stays until the trip is over and lets you pick English or Romanian. After the last step it becomes &quot;We got home&quot;.</li></ul><div class="grp fix">Fixed</div><ul><li>Long card titles go on two lines instead of being cut.</li><li>A second tap while a picture is being prepared no longer starts it again.</li></ul><figure class="shot" style="margin-left:0;margin-right:0"><img src="../../assets/app/travel-collage.jpg" alt="" loading="lazy"><figcaption class="cap">Where to find it: How it went › Share › Collage. Sample trip.</figcaption></figure></article><article class="ver" id="v1.10.0"><div class="vh"><span><b>1.10.0</b></span><span class="date">16 Dec 2026</span></div><p class="lead">Add bookings from your email.</p><div class="grp new">New</div><ul><li>In Gmail, Outlook, a ticket&#x27;s PDF or a calendar invite, tap Share and pick Travel plans. The app reads flights, the hotel, trains and tickets for museums, events, concerts or restaurants, on the phone and without internet. You check what it found and keep only what you tick.</li><li>The app finds the trip with the same dates. You can pick another trip or start a new one from the booking.</li><li>A PDF ticket is kept next to its step and opens inside the app, also offline.</li><li>A booking shared twice is added once. A change shows what is different and a cancellation asks before removing anything.</li></ul><div class="grp prv">Privacy</div><ul><li>Booking codes and names stay on your phone. They are never in a trip you send or in the text the app writes for your AI.</li></ul><div class="grp fix">Fixed</div><ul><li>A security update. Nothing changes for you.</li><li>A few small fixes for stops you add and the photo count in &quot;How it went&quot;.</li></ul></article><article class="ver" id="v1.9.1"><div class="vh"><span><b>1.9.1</b></span><span class="date">16 Dec 2026</span></div><div class="grp new">New</div><ul><li>&quot;We stopped somewhere&quot;: add a place that was not in the plan, with what it was and the time. It gets photos and stars like any other place.</li><li>A skipped meal offers &quot;We ate somewhere else&quot;.</li><li>&quot;You have about … to spare&quot;: when the next step is at least 30 minutes away, the app suggests up to 3 nearby places from your guide that are open.</li></ul><div class="grp imp">Improved</div><ul><li>Pick several photos from the gallery at once (up to 3 per place).</li><li>While a photo is being added, its place shows that it is busy.</li></ul></article><details class="older"><summary>Show older versions</summary><article class="ver" id="v1.9.0"><div class="vh"><span><b>1.9.0</b></span><span class="date">14 Dec 2026</span></div><p class="lead">Photos for the places you visit.</p><div class="grp new">New</div><ul><li>After you tick a place, a meal or the hotel check-in, add 1 to 3 photos from the camera or the gallery.</li><li>&quot;How it went&quot; has picture cards to share: Collage, Place of the day, Top 3 and What we ate.</li><li>The backup copy can include your photos.</li></ul><div class="grp prv">Privacy</div><ul><li>The app keeps a smaller copy of each photo without its location. Photos stay on your phone and are never in a trip you send.</li></ul></article><article class="ver" id="v1.8.9"><div class="vh"><span><b>1.8.9</b></span><span class="date">14 Dec 2026</span></div><div class="grp new">New</div><ul><li>Steps from your phone: connect Health Connect in Settings and &quot;How it went&quot; fills in your steps for each day of the trip. Needs Android 14 or newer.</li><li>The app asks only to read steps, nothing else. The numbers stay on your phone.</li></ul></article><article class="ver" id="v1.8.8"><div class="vh"><span><b>1.8.8</b></span><span class="date">13 Dec 2026</span></div><div class="grp new">New</div><ul><li>Type your name once in Settings › Me and new trips start with you on the list.</li><li>&quot;Let them know you&#x27;ve arrived&quot;: after you land, check in or get home, a short message is ready to send on WhatsApp or another app.</li><li>Skip a lunch or dinner from the guide and the rest of the day is planned again without it. &quot;Put back&quot; brings it back.</li></ul><div class="grp imp">Improved</div><ul><li>When your flight is late, the landing and the steps up to the hotel move with it.</li></ul></article><article class="ver" id="v1.8.7"><div class="vh"><span><b>1.8.7</b></span><span class="date">13 Dec 2026</span></div><div class="grp imp">Improved</div><ul><li>The phone&#x27;s Back button goes to the previous page, like in a browser. It leaves the app only from the first page.</li><li>Add your hotel room number on the check-in step or in Info › Hotel.</li><li>New versions show up sooner.</li></ul></article><article class="ver" id="v1.8.6"><div class="vh"><span><b>1.8.6</b></span><span class="date">13 Dec 2026</span></div><div class="grp imp">Improved</div><ul><li>Each step shows the local time in large print and the time at home in small print under it.</li><li>Settings show your home time zone and let you change it.</li></ul><div class="grp fix">Fixed</div><ul><li>An address typed under &quot;Another address&quot; was lost when &quot;Home&quot; was picked. That field now shows only when you need it.</li></ul></article><article class="ver" id="v1.8.5"><div class="vh"><span><b>1.8.5</b></span><span class="date">13 Dec 2026</span></div><div class="grp new">New</div><ul><li>Set your home address once in Settings. The departure day then starts with &quot;Leave home&quot; at the right time and the last day ends with &quot;Home&quot;.</li><li>Going by car, train or coach? Tell the app how and when you leave and it adds those steps too.</li></ul><div class="grp imp">Improved</div><ul><li>The back arrow at the top of every page is much easier to tap.</li></ul><div class="grp fix">Fixed</div><ul><li>Long line names no longer cover the times in Routes. &quot;Searching…&quot; gives up after 15 seconds instead of staying on screen.</li></ul></article><article class="ver" id="v1.8.4"><div class="vh"><span><b>1.8.4</b></span><span class="date">11 Dec 2026</span></div><div class="grp chg">Changed</div><ul><li>Past trips on the list are one quiet row that opens &quot;How it went&quot;.</li></ul></article><article class="ver" id="v1.8.3"><div class="vh"><span><b>1.8.3</b></span><span class="date">11 Dec 2026</span></div><div class="grp new">New</div><ul><li>First time in the app? The empty list explains it in three steps and offers an example trip to Lisbon you can play with.</li><li>A new trip is made in three short steps: where, how you get there, then when and who.</li><li>&quot;Next steps&quot; on a new trip: get the guide, add the hotel, fill in the list. Each one ticks itself when done.</li></ul></article><article class="ver" id="v1.8.2"><div class="vh"><span><b>1.8.2</b></span><span class="date">10 Dec 2026</span></div><div class="grp imp">Improved</div><ul><li>&quot;Send feedback&quot; is easy to find: at the bottom of the trip list and in Help.</li><li>Settings save themselves as soon as you change them.</li></ul><div class="grp new">New</div><ul><li>An error log in Settings that stays on your phone. You can copy it into the feedback form if something goes wrong.</li></ul></article><article class="ver" id="v1.8.1"><div class="vh"><span><b>1.8.1</b></span><span class="date">10 Dec 2026</span></div><div class="grp imp">Improved</div><ul><li>Saving a file now asks &quot;Save to phone&quot; or &quot;Send or share&quot;, so you can keep a backup in Downloads, Google Drive or OneDrive.</li></ul></article><article class="ver" id="v1.8.0"><div class="vh"><span><b>1.8.0</b></span><span class="date">10 Dec 2026</span></div><p class="lead">First public version for Android.</p><ul><li>The whole app runs on your phone. Your trips and ticks stay on the phone.</li><li>Trip plan, the live &quot;Now&quot; screen, the list before you leave, an offline flight estimate, &quot;How it went&quot; and a guide made with any AI.</li><li>An optional reminder the evening before you leave.</li><li>The app tells you when a new version is out.</li></ul></article></details>
+<p class="foot">Screens use made-up sample data. Nothing here comes from a real person.</p>
+</main>
+<footer style="border-top: 1px solid #E3E2DC">
+<div style="max-width: 1160px; margin: 0 auto; padding: 24px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: #5A5F6B">
+<span>© 2026 dragosD55 (SoloCrew) · All rights reserved</span>
+<div style="display: flex; gap: 20px"><a href="../../privacy.html" style="color: #5A5F6B">Privacy</a></div>
+</div>
+</footer>
+</div>
+</body>
+</html>
